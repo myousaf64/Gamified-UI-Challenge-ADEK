@@ -1,0 +1,5 @@
+{
+  "enabled": true,
+  "retryAfterSeconds": 3600,
+  "bypassToken": "change-me-now"
+}
