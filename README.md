@@ -11,9 +11,9 @@ This repository is set to a single maintenance page flow.
 
 ## Project Structure
 
+- `index.html`: main homepage for GitHub Pages (maintenance page)
 - `server.js`: HTTP server + maintenance gate logic
 - `maintenance.config.json`: one-file control switch
-- `public/index.html`: normal website placeholder (shown when maintenance disabled)
 - `public/maintenance/v1.html`: active maintenance page
 
 ## Run Locally
