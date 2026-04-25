@@ -26,12 +26,29 @@ const DEFAULT_CONFIG = {
   bypassToken: 'change-me-now'
 };
 
+function validateConfig(rawConfig) {
+  const enabled = typeof rawConfig.enabled === 'boolean' ? rawConfig.enabled : DEFAULT_CONFIG.enabled;
+  const retryAfterSeconds = Number.isFinite(rawConfig.retryAfterSeconds) && rawConfig.retryAfterSeconds > 0
+    ? Math.floor(rawConfig.retryAfterSeconds)
+    : DEFAULT_CONFIG.retryAfterSeconds;
+  const bypassToken = typeof rawConfig.bypassToken === 'string'
+    ? rawConfig.bypassToken
+    : DEFAULT_CONFIG.bypassToken;
+
+  return {
+    enabled,
+    retryAfterSeconds,
+    bypassToken
+  };
+}
+
 function loadConfig() {
   try {
     const parsed = JSON.parse(fs.readFileSync(CONFIG_FILE, 'utf8'));
-    return { ...DEFAULT_CONFIG, ...parsed };
+    return validateConfig({ ...DEFAULT_CONFIG, ...parsed });
   } catch (error) {
-    return DEFAULT_CONFIG;
+    console.warn('[maintenance] Invalid config file, using defaults');
+    return validateConfig(DEFAULT_CONFIG);
   }
 }
 
@@ -50,7 +67,7 @@ function parseCookies(cookieHeader = '') {
 function resolveRouteAlias(pathname) {
   if (pathname === '/maintenance') return '/maintenance/v1.html';
   if (pathname === '/maintenance/v1') return '/maintenance/v1.html';
-  if (pathname === '/') return '/index.html';
+  if (pathname === '/') return '/maintenance/v1.html';
   return pathname;
 }
 
@@ -97,11 +114,18 @@ function getMaintenancePagePath() {
 }
 
 function getPublicFilePath(requestPath) {
-  const decoded = decodeURIComponent(requestPath);
-  const normalized = path.normalize(decoded).replace(/^\/+/, '');
-  const absolutePath = path.join(PUBLIC_DIR, normalized);
+  let decoded;
+  try {
+    decoded = decodeURIComponent(requestPath);
+  } catch {
+    return null;
+  }
 
-  if (!absolutePath.startsWith(PUBLIC_DIR)) {
+  const relativeRequestPath = decoded.replace(/^\/+/, '');
+  const absolutePath = path.resolve(PUBLIC_DIR, relativeRequestPath);
+  const relativeToPublic = path.relative(PUBLIC_DIR, absolutePath);
+
+  if (relativeToPublic.startsWith('..') || path.isAbsolute(relativeToPublic)) {
     return null;
   }
 
@@ -131,7 +155,7 @@ const server = http.createServer((req, res) => {
 
   if (config.enabled) {
     const bypassParam = urlObj.searchParams.get('bypass');
-    if (bypassParam && bypassParam === config.bypassToken) {
+    if (config.bypassToken && bypassParam && bypassParam === config.bypassToken) {
       redirectWithoutBypassParam(res, urlObj);
       return;
     }
