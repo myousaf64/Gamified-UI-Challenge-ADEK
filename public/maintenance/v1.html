@@ -10,6 +10,7 @@
         --card: #ffffff;
         --ink: #101010;
         --line: #dddddd;
+        --accent: #0f766e;
       }
 
       * {
@@ -25,6 +26,37 @@
         font-family: "Segoe UI", Tahoma, sans-serif;
         color: var(--ink);
         padding: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: absolute;
+        border-radius: 999px;
+        filter: blur(8px);
+        opacity: 0.38;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::before {
+        width: 220px;
+        height: 220px;
+        left: max(4vw, 16px);
+        top: max(6vh, 20px);
+        background: radial-gradient(circle at 30% 30%, #86efac 0%, transparent 70%);
+        animation: drift 9s ease-in-out infinite;
+      }
+
+      body::after {
+        width: 260px;
+        height: 260px;
+        right: max(3vw, 14px);
+        bottom: max(4vh, 18px);
+        background: radial-gradient(circle at 60% 35%, #93c5fd 0%, transparent 72%);
+        animation: drift 11s ease-in-out infinite reverse;
       }
 
       .card {
@@ -34,11 +66,22 @@
         border-radius: 16px;
         background: var(--card);
         text-align: center;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 10px 34px rgba(16, 16, 16, 0.08);
+        animation: enter-up 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        transition: transform 200ms ease, box-shadow 220ms ease;
+      }
+
+      .card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 16px 40px rgba(16, 16, 16, 0.12);
       }
 
       h1 {
         margin: 0 0 10px;
         font-size: clamp(1.7rem, 3vw, 2.2rem);
+        animation: title-glow 4.2s ease-in-out infinite;
       }
 
       p {
@@ -51,6 +94,79 @@
         margin-top: 16px;
         display: inline-block;
         color: #666666;
+        position: relative;
+        padding-left: 16px;
+      }
+
+      small::before {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: var(--accent);
+        position: absolute;
+        left: 0;
+        top: 0.5em;
+        transform: translateY(-50%);
+        animation: pulse-dot 1.6s ease-in-out infinite;
+      }
+
+      @keyframes enter-up {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        50% {
+          transform: translate3d(0, -12px, 0) scale(1.06);
+        }
+      }
+
+      @keyframes pulse-dot {
+        0%,
+        100% {
+          transform: translateY(-50%) scale(1);
+          box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4);
+        }
+
+        70% {
+          transform: translateY(-50%) scale(1.22);
+          box-shadow: 0 0 0 6px rgba(15, 118, 110, 0);
+        }
+      }
+
+      @keyframes title-glow {
+        0%,
+        100% {
+          text-shadow: 0 0 0 rgba(15, 118, 110, 0);
+        }
+
+        50% {
+          text-shadow: 0 0 14px rgba(15, 118, 110, 0.15);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
       }
     </style>
   </head>
