@@ -1,0 +1,8 @@
+.github/copilot-instructions.md
+.github/skills/commit-message/SKILL.md
+TODO.md
+IMPLEMENTATION_SPEC.md
+node_modules/
+dist/
+.DS_Store
+npm-debug.log*

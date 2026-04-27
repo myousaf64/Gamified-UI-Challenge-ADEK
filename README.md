@@ -1,66 +1,42 @@
 # Gamified-UI-Challenge-ADEK
-A gamified learning path interface for elementary and middle school science and math topics, focused on guiding students through interactive lessons and challenges. The design incorporates visual elements inspired by the UAE’s national identity to create a familiar and engaging learning experience.
 
-## Maintenance Mode (V1 Only)
+Nukhba Quest is a frontend-only, gamified Math and Science learning interface for students in grades 4-8.
 
-This repository is set to a single maintenance page flow.
+## Feature Summary
 
-- Public users see `public/maintenance/v1.html` while maintenance is enabled.
-- You can still bypass maintenance privately using a token.
-- No extra progression pages are included.
+- Onboarding flow with name and avatar selection
+- Dashboard with XP, level, streak, and featured mission
+- Lesson explorer for Math and Science modules
+- Interactive quiz challenge UI with instant feedback
+- Progress tracker with completion meter and badge unlocks
+- Student profile view with learning stats
+- UAE-inspired visual language with bilingual-ready layout approach
+- Persistent mock progress using localStorage
 
-## Project Structure
+## Tech Stack
 
-- `server.js`: HTTP server + maintenance gate logic
-- `maintenance.config.json`: one-file control switch
-- `public/index.html`: normal website placeholder (shown when maintenance disabled)
-- `public/maintenance/v1.html`: active maintenance page
+- React + Vite
+- Component-based architecture
+- Mock data under `src/data`
+- Responsive CSS design system under `src/styles`
 
-## Run Locally
-
-1. Open terminal in project folder.
-2. Start server:
+## Quick Start
 
 ```bash
-node server.js
+npm install
+npm run dev
 ```
 
-3. Open in browser:
+Open `http://localhost:5173/`.
 
-- Active site view: `http://localhost:8080/`
-- Health endpoint: `http://localhost:8080/healthz`
+## Production Build
 
-## Control Maintenance Mode
-
-Edit `maintenance.config.json`:
-
-```json
-{
-	"enabled": true,
-	"retryAfterSeconds": 3600,
-	"bypassToken": "change-me-now"
-}
+```bash
+npm run build
+npm run preview
 ```
 
-### Meaning
+## Legacy Maintenance Assets
 
-- `enabled`: `true` keeps public users on maintenance page
-- `retryAfterSeconds`: informs clients when to retry
-- `bypassToken`: private token for builder access
-
-## Builder Bypass Access
-
-When maintenance is enabled, use this once in browser:
-
-```text
-http://localhost:8080/?bypass=change-me-now
-```
-
-After first use, a cookie keeps your browser bypassed while public users still see maintenance.
-
-## Production Notes
-
-- Returns HTTP `503 Service Unavailable` during maintenance.
-- Sends `Retry-After` header based on config.
-- Keeps health check route available for monitoring.
-- Supports route allowlist and builder-only bypass.
+- Legacy maintenance page kept at `public/maintenance/v1.html`
+- Legacy maintenance server remains in `server.js` for fallback workflows
