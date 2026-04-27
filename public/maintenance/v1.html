@@ -6,11 +6,15 @@
     <title>Maintenance v1</title>
     <style>
       :root {
-        --bg: #f4f4f4;
-        --card: #ffffff;
-        --ink: #101010;
-        --line: #dddddd;
-        --accent: #0f766e;
+        --bg-0: #0e1531;
+        --bg-1: #1a2754;
+        --bg-2: #243d73;
+        --card: rgba(13, 22, 50, 0.74);
+        --ink: #edf2ff;
+        --line: rgba(174, 200, 255, 0.26);
+        --accent: #7dd3fc;
+        --accent-2: #a78bfa;
+        --accent-3: #67e8f9;
       }
 
       * {
@@ -22,7 +26,10 @@
         min-height: 100vh;
         display: grid;
         place-items: center;
-        background: var(--bg);
+        background:
+          radial-gradient(circle at 18% 24%, rgba(125, 211, 252, 0.2), transparent 36%),
+          radial-gradient(circle at 82% 76%, rgba(167, 139, 250, 0.23), transparent 38%),
+          linear-gradient(150deg, var(--bg-0), var(--bg-1) 48%, var(--bg-2));
         font-family: "Segoe UI", Tahoma, sans-serif;
         color: var(--ink);
         padding: 24px;
@@ -30,33 +37,132 @@
         overflow: hidden;
       }
 
+      .orbit {
+        position: absolute;
+        border-radius: 50%;
+        filter: blur(0.2px);
+        opacity: 0.48;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .orbit-a {
+        width: 280px;
+        height: 280px;
+        left: -80px;
+        top: -60px;
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.62), rgba(125, 211, 252, 0.2));
+        animation: orbit-float 12s ease-in-out infinite;
+      }
+
+      .orbit-b {
+        width: 240px;
+        height: 240px;
+        right: -60px;
+        bottom: -40px;
+        background: radial-gradient(circle at 60% 30%, rgba(255, 255, 255, 0.56), rgba(167, 139, 250, 0.2));
+        animation: orbit-float 14s ease-in-out infinite reverse;
+      }
+
       body::before,
       body::after {
         content: "";
         position: absolute;
         border-radius: 999px;
-        filter: blur(8px);
-        opacity: 0.38;
+        filter: blur(10px);
+        opacity: 0.5;
         pointer-events: none;
         z-index: 0;
       }
 
       body::before {
-        width: 220px;
-        height: 220px;
+        width: 300px;
+        height: 300px;
         left: max(4vw, 16px);
-        top: max(6vh, 20px);
-        background: radial-gradient(circle at 30% 30%, #86efac 0%, transparent 70%);
-        animation: drift 9s ease-in-out infinite;
+        top: max(4vh, 20px);
+        background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.65) 0%, rgba(125, 211, 252, 0.2) 70%);
+        animation: nebula-float 8s ease-in-out infinite;
       }
 
       body::after {
-        width: 260px;
-        height: 260px;
+        width: 340px;
+        height: 340px;
         right: max(3vw, 14px);
         bottom: max(4vh, 18px);
-        background: radial-gradient(circle at 60% 35%, #93c5fd 0%, transparent 72%);
-        animation: drift 11s ease-in-out infinite reverse;
+        background: radial-gradient(circle at 60% 35%, rgba(255, 255, 255, 0.58) 0%, rgba(167, 139, 250, 0.2) 72%);
+        animation: nebula-float 10s ease-in-out infinite reverse;
+      }
+
+      .stars {
+        position: absolute;
+        inset: -40% -20%;
+        background-repeat: repeat;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .stars-a {
+        opacity: 0.62;
+        background-image:
+          radial-gradient(3.2px 3.2px at 14% 22%, rgba(255, 255, 255, 0.92), transparent 58%),
+          radial-gradient(2.8px 2.8px at 40% 15%, rgba(125, 211, 252, 0.78), transparent 58%),
+          radial-gradient(3px 3px at 72% 26%, rgba(255, 255, 255, 0.9), transparent 58%),
+          radial-gradient(2.6px 2.6px at 26% 66%, rgba(167, 139, 250, 0.7), transparent 58%),
+          radial-gradient(2.8px 2.8px at 88% 68%, rgba(255, 255, 255, 0.86), transparent 58%),
+          radial-gradient(3px 3px at 56% 78%, rgba(103, 232, 249, 0.76), transparent 58%),
+          radial-gradient(2.8px 2.8px at 8% 84%, rgba(255, 255, 255, 0.9), transparent 58%);
+        background-size: 420px 420px;
+        animation: star-drift-a 34s linear infinite;
+      }
+
+      .stars-b {
+        opacity: 0.5;
+        background-image:
+          radial-gradient(2.6px 2.6px at 18% 10%, rgba(255, 255, 255, 0.86), transparent 62%),
+          radial-gradient(2.4px 2.4px at 62% 12%, rgba(167, 139, 250, 0.7), transparent 62%),
+          radial-gradient(2.5px 2.5px at 86% 44%, rgba(255, 255, 255, 0.84), transparent 62%),
+          radial-gradient(2.3px 2.3px at 36% 54%, rgba(103, 232, 249, 0.7), transparent 62%),
+          radial-gradient(2.3px 2.3px at 70% 82%, rgba(255, 255, 255, 0.8), transparent 62%),
+          radial-gradient(2.2px 2.2px at 12% 74%, rgba(125, 211, 252, 0.72), transparent 62%);
+        background-size: 300px 300px;
+        animation: star-drift-b 24s linear infinite, twinkle 1.4s ease-in-out infinite;
+      }
+
+      .stars-c {
+        opacity: 0.9;
+        background-image:
+          radial-gradient(4.6px 4.6px at 22% 18%, rgba(255, 255, 255, 1), transparent 64%),
+          radial-gradient(4.2px 4.2px at 64% 22%, rgba(125, 211, 252, 1), transparent 64%),
+          radial-gradient(4.4px 4.4px at 84% 34%, rgba(255, 255, 255, 1), transparent 64%),
+          radial-gradient(4.1px 4.1px at 18% 58%, rgba(167, 139, 250, 0.96), transparent 64%),
+          radial-gradient(4.4px 4.4px at 74% 68%, rgba(255, 255, 255, 1), transparent 64%),
+          radial-gradient(4.1px 4.1px at 42% 82%, rgba(103, 232, 249, 0.96), transparent 64%);
+        background-size: 520px 520px;
+        animation: star-drift-c 13s linear infinite, twinkle-strong 0.95s ease-in-out infinite;
+        filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.45));
+      }
+
+      #particles {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .shooting-star {
+        position: absolute;
+        width: 170px;
+        height: 2px;
+        top: 10%;
+        left: -220px;
+        background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.98), rgba(125, 211, 252, 0));
+        box-shadow: 0 0 20px rgba(125, 211, 252, 0.66);
+        transform: rotate(-18deg);
+        animation: shooting 9.4s linear infinite;
+        pointer-events: none;
+        z-index: 0;
       }
 
       .card {
@@ -68,32 +174,38 @@
         text-align: center;
         position: relative;
         z-index: 1;
-        box-shadow: 0 10px 34px rgba(16, 16, 16, 0.08);
-        animation: enter-up 560ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        backdrop-filter: blur(7px);
+        box-shadow:
+          0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+          0 16px 36px rgba(2, 8, 25, 0.46);
+        animation: enter-up 680ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
         transition: transform 200ms ease, box-shadow 220ms ease;
       }
 
       .card:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 16px 40px rgba(16, 16, 16, 0.12);
+        transform: translateY(-3px) scale(1.006);
+        box-shadow:
+          0 0 0 1px rgba(167, 139, 250, 0.34) inset,
+          0 22px 46px rgba(2, 8, 25, 0.5);
       }
 
       h1 {
         margin: 0 0 10px;
         font-size: clamp(1.7rem, 3vw, 2.2rem);
+        letter-spacing: 0.02em;
         animation: title-glow 4.2s ease-in-out infinite;
       }
 
       p {
         margin: 0;
         line-height: 1.6;
-        color: #2c2c2c;
+        color: #d9e5ff;
       }
 
       small {
         margin-top: 16px;
         display: inline-block;
-        color: #666666;
+        color: #adc2ef;
         position: relative;
         padding-left: 16px;
       }
@@ -114,7 +226,7 @@
       @keyframes enter-up {
         from {
           opacity: 0;
-          transform: translateY(14px) scale(0.985);
+          transform: translateY(18px) scale(0.98);
         }
 
         to {
@@ -123,7 +235,7 @@
         }
       }
 
-      @keyframes drift {
+      @keyframes nebula-float {
         0%,
         100% {
           transform: translate3d(0, 0, 0) scale(1);
@@ -134,27 +246,113 @@
         }
       }
 
+      @keyframes orbit-float {
+        0%,
+        100% {
+          transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        50% {
+          transform: translate3d(0, 10px, 0) scale(1.05);
+        }
+      }
+
+      @keyframes star-drift-a {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+
+        to {
+          transform: translate3d(-520px, -620px, 0);
+        }
+      }
+
+      @keyframes star-drift-b {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+
+        to {
+          transform: translate3d(-420px, -500px, 0);
+        }
+      }
+
+      @keyframes star-drift-c {
+        from {
+          transform: translate3d(0, 0, 0);
+        }
+
+        to {
+          transform: translate3d(-360px, -430px, 0);
+        }
+      }
+
+      @keyframes twinkle {
+        0%,
+        100% {
+          opacity: 0.18;
+        }
+
+        50% {
+          opacity: 0.5;
+        }
+      }
+
+      @keyframes twinkle-strong {
+        0%,
+        100% {
+          opacity: 0.5;
+          filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+        }
+
+        50% {
+          opacity: 1;
+          filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.8));
+        }
+      }
+
       @keyframes pulse-dot {
         0%,
         100% {
           transform: translateY(-50%) scale(1);
-          box-shadow: 0 0 0 0 rgba(15, 118, 110, 0.4);
+          box-shadow: 0 0 0 0 rgba(125, 211, 252, 0.4);
         }
 
         70% {
           transform: translateY(-50%) scale(1.22);
-          box-shadow: 0 0 0 6px rgba(15, 118, 110, 0);
+          box-shadow: 0 0 0 6px rgba(125, 211, 252, 0);
         }
       }
 
       @keyframes title-glow {
         0%,
         100% {
-          text-shadow: 0 0 0 rgba(15, 118, 110, 0);
+          text-shadow: 0 0 0 rgba(167, 139, 250, 0);
         }
 
         50% {
-          text-shadow: 0 0 14px rgba(15, 118, 110, 0.15);
+          text-shadow: 0 0 15px rgba(167, 139, 250, 0.42);
+        }
+      }
+
+      @keyframes shooting {
+        0% {
+          transform: translate3d(0, 0, 0) rotate(-18deg);
+          opacity: 0;
+        }
+
+        8% {
+          opacity: 1;
+        }
+
+        24% {
+          opacity: 1;
+        }
+
+        40%,
+        100% {
+          transform: translate3d(calc(100vw + 300px), 220px, 0) rotate(-18deg);
+          opacity: 0;
         }
       }
 
@@ -168,15 +366,135 @@
           scroll-behavior: auto !important;
         }
       }
+
+      @media (max-width: 640px) {
+        .card {
+          padding: 24px 20px;
+        }
+
+        .stars {
+          inset: -60% -30%;
+        }
+      }
     </style>
   </head>
   <body>
+    <div class="stars stars-a" aria-hidden="true"></div>
+    <div class="stars stars-b" aria-hidden="true"></div>
+    <div class="stars stars-c" aria-hidden="true"></div>
+    <canvas id="particles" aria-hidden="true"></canvas>
+    <div class="orbit orbit-a" aria-hidden="true"></div>
+    <div class="orbit orbit-b" aria-hidden="true"></div>
+    <div class="shooting-star" aria-hidden="true"></div>
     <main class="card" role="main" aria-labelledby="title">
       <h1 id="title">Site Under Maintenance</h1>
       <p>
-        We are improving your learning experience. Please check back soon.
+        We are building fun upgrades for your learning journey. See you soon.
       </p>
       <small>Version 1: minimal static maintenance page.</small>
     </main>
+    <script>
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+
+        const canvas = document.getElementById('particles');
+        if (!canvas) {
+          return;
+        }
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          return;
+        }
+
+        const stars = [];
+        const colorSet = ['#ffffff', '#bfe7ff', '#d5c8ff', '#9ff7ff'];
+
+        function resize() {
+          canvas.width = window.innerWidth;
+          canvas.height = window.innerHeight;
+        }
+
+        function makeStar() {
+          return {
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: 2.2 + Math.random() * 3.4,
+            vy: 0.22 + Math.random() * 0.44,
+            vx: -0.4 + Math.random() * 0.8,
+            alpha: 0.45 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2,
+            spin: (Math.random() - 0.5) * 0.05,
+            rot: Math.random() * Math.PI * 2,
+            color: colorSet[Math.floor(Math.random() * colorSet.length)]
+          };
+        }
+
+        function drawStar(x, y, spikes, outerRadius, innerRadius, rotation) {
+          let rot = (Math.PI / 2) * 3 + rotation;
+          const step = Math.PI / spikes;
+          ctx.beginPath();
+          ctx.moveTo(x, y - outerRadius);
+          for (let i = 0; i < spikes; i += 1) {
+            ctx.lineTo(x + Math.cos(rot) * outerRadius, y + Math.sin(rot) * outerRadius);
+            rot += step;
+            ctx.lineTo(x + Math.cos(rot) * innerRadius, y + Math.sin(rot) * innerRadius);
+            rot += step;
+          }
+          ctx.closePath();
+        }
+
+        function init() {
+          stars.length = 0;
+          const count = Math.max(45, Math.floor((canvas.width * canvas.height) / 26000));
+          for (let i = 0; i < count; i += 1) {
+            stars.push(makeStar());
+          }
+        }
+
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          for (let i = 0; i < stars.length; i += 1) {
+            const p = stars[i];
+            p.y -= p.vy;
+            p.x += p.vx;
+            p.phase += 0.06;
+            p.rot += p.spin;
+
+            if (p.y < -12 || p.x < -12 || p.x > canvas.width + 12) {
+              stars[i] = {
+                ...makeStar(),
+                y: canvas.height + Math.random() * 12
+              };
+              continue;
+            }
+
+            const glow = 0.22 + Math.sin(p.phase) * 0.22;
+            ctx.globalAlpha = Math.max(0.25, p.alpha + glow);
+            ctx.fillStyle = p.color;
+            drawStar(p.x, p.y, 5, p.r, p.r * 0.45, p.rot);
+            ctx.fill();
+
+            ctx.globalAlpha = 0.3;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r * 1.8, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+          requestAnimationFrame(tick);
+        }
+
+        resize();
+        init();
+        tick();
+        window.addEventListener('resize', function () {
+          resize();
+          init();
+        });
+      })();
+    </script>
   </body>
 </html>

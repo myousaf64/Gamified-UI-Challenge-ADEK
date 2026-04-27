@@ -1,22 +1,42 @@
 # Gamified-UI-Challenge-ADEK
 
-Project for Gamified UI Challenge. Current state: maintenance-mode landing page.
+Nukhba Quest is a frontend-only, gamified Math and Science learning interface for students in grades 4-8.
 
-## What It Is
+## Feature Summary
 
-- Static landing entry for the challenge repo
-- Maintenance page lives at `public/maintenance/v1.html`
-- Technical notes live in [TECHNICAL.md](TECHNICAL.md)
+- Onboarding flow with name and avatar selection
+- Dashboard with XP, level, streak, and featured mission
+- Lesson explorer for Math and Science modules
+- Interactive quiz challenge UI with instant feedback
+- Progress tracker with completion meter and badge unlocks
+- Student profile view with learning stats
+- UAE-inspired visual language with bilingual-ready layout approach
+- Persistent mock progress using localStorage
+
+## Tech Stack
+
+- React + Vite
+- Component-based architecture
+- Mock data under `src/data`
+- Responsive CSS design system under `src/styles`
 
 ## Quick Start
 
 ```bash
-node server.js
+npm install
+npm run dev
 ```
 
-Open `http://localhost:8080/`.
+Open `http://localhost:5173/`.
 
-## Live / Deploy
+## Production Build
 
-- Local server available through `server.js`
-- Use the repo’s deployment target for public hosting
+```bash
+npm run build
+npm run preview
+```
+
+## Legacy Maintenance Assets
+
+- Legacy maintenance page kept at `public/maintenance/v1.html`
+- Legacy maintenance server remains in `server.js` for fallback workflows

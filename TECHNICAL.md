@@ -2,26 +2,25 @@
 
 ## Current Behavior
 
-- Root `index.html` is a redirect entry.
-- `server.js` serves the maintenance page and enforces bypass logic.
-- `public/maintenance/v1.html` is the canonical maintenance screen.
-- `maintenance.config.json` controls `enabled`, `retryAfterSeconds`, and `bypassToken`.
+- Root `index.html` now boots a Vite + React frontend app.
+- Primary experience follows onboarding -> dashboard -> lessons -> quiz -> progress -> profile.
+- Mock progress state persists in localStorage (`nukhba-quest-progress-v1`).
 
-## Maintenance Flow
+## Frontend Structure
 
-- Public requests receive `503 Service Unavailable`.
-- `/healthz` stays available for monitoring.
-- A valid `?bypass=` token sets a `maintenance_bypass` cookie.
-- Config errors fall back to defaults.
+- `src/components` contains screen and shared UI components.
+- `src/data/mockData.js` contains modules, challenge questions, and avatar data.
+- `src/styles/global.css` contains design tokens, responsive layout, and motion rules.
+- `src/App.jsx` orchestrates flow, state, rewards, and navigation.
 
-## Code / Structure Notes
+## UX/Design Notes
 
-- There is no frontend app shell yet for the full learning experience described in `projectSpec.md`.
-- The repo still needs `src/components`, `src/data`, `src/styles`, and `src/assets` if it moves toward the graded student experience.
-- `TODO.md` tracks the remaining spec work.
+- UAE-inspired palette and motifs integrated with restraint.
+- Accessibility baseline includes semantic landmarks, focus states, and reduced-motion support.
+- Bilingual readiness included through RTL-safe spacing and labeling strategy.
 
-## Deployment Notes
+## Legacy Maintenance Flow
 
-- Local run command: `node server.js`
-- Default port: `8080`
-- This repo currently behaves like a maintenance-only delivery, not the full learning journey from the spec.
+- Legacy maintenance screen preserved at `public/maintenance/v1.html`.
+- `server.js` and `maintenance.config.json` still support maintenance-mode fallback.
+- Health endpoint remains available at `/healthz` when maintenance server is used.
