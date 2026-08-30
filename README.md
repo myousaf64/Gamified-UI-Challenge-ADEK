@@ -40,3 +40,8 @@ npm run preview
 
 - Legacy maintenance page kept at `public/maintenance/v1.html`
 - Legacy maintenance server remains in `server.js` for fallback workflows
+
+## TODO
+
+- [ ] Resolve or remove the TODO and FIXME markers in 1 file:
+      `.gitignore`
