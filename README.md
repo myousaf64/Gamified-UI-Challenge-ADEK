@@ -1,4 +1,10 @@
-# Gamified-UI-Challenge-ADEK
+# Gamified education
+
+Nukhba Quest: a gamified Math and Science learning interface for grades 4-8.
+
+## Technical details
+
+ADEK challenge entry: **Gamified-UI-Challenge-ADEK**.
 
 Nukhba Quest is a frontend-only, gamified Math and Science learning interface for students in grades 4-8.
 
